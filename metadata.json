@@ -1,0 +1,6 @@
+{
+  "name": "ShopNexa GH",
+  "description": "Shop ladies & men's fashion, pomade, kids wear, sneakers, wigs, phones, electronics, Ghana foodstuff & daily essentials. Pay with MoMo or card. Fast delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

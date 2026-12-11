@@ -1,0 +1,491 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted store administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Fixed admin role marker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was recorded."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "ShopNexa GH catalog product publicly visible on the storefront.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Sneakers", "Ladies", "Pomade & Beauty", "Men", "Classic Men", "Kids & Boys", "Clothes", "Phones", "Electronics", "Wigs", "Accessories", "Foodstuff", "Daily Use"]
+        },
+        "priceGhs": {
+          "type": "number",
+          "description": "Selling price in Ghana Cedis."
+        },
+        "compareAtGhs": {
+          "type": "number",
+          "description": "Optional original price in Ghana Cedis."
+        },
+        "shortSpec": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 8 concise product highlights."
+        },
+        "variantLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "variants": {
+          "type": "array",
+          "description": "1 to 15 selectable variant labels (sizes, storage, lengths, colors)."
+        },
+        "inStockCount": {
+          "type": "integer",
+          "description": "Available units in inventory."
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "integer"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 280000,
+          "description": "Primary cover photo: HTTPS URL, bundled studio asset path, or compressed inline JPEG/WebP/PNG."
+        },
+        "images": {
+          "type": "array",
+          "description": "Optional gallery of up to 6 product photos (cover photo + extra angles)."
+        },
+        "imageAlt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "warrantyNote": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "priceGhs",
+        "shortSpec",
+        "description",
+        "highlights",
+        "variantLabel",
+        "variants",
+        "inStockCount",
+        "rating",
+        "reviewCount",
+        "image",
+        "imageAlt",
+        "featured",
+        "sku",
+        "warrantyNote",
+        "isActive",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing delivery PII restricted to the ordering user and store admins.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "regionName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "gpsCode": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["mtn_momo", "telecel_cash", "airteltigo_money", "bank_card", "bank_transfer"]
+        },
+        "paymentLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "subtotalGhs": {
+          "type": "number"
+        },
+        "deliveryFeeGhs": {
+          "type": "number"
+        },
+        "totalGhs": {
+          "type": "number"
+        },
+        "paymentPlan": {
+          "type": "string",
+          "enum": ["full", "installment"]
+        },
+        "depositPaidGhs": {
+          "type": "number"
+        },
+        "balanceDueGhs": {
+          "type": "number"
+        },
+        "installmentPlanLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "installmentCount": {
+          "type": "integer"
+        },
+        "installmentAmountGhs": {
+          "type": "number"
+        },
+        "nextDueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "kycVerified": {
+          "type": "boolean"
+        },
+        "kycSummary": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Preparing Shipment", "In Transit", "Delivered"]
+        },
+        "eta": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "description": "1 to 25 ordered cart line items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "userId",
+        "customerName",
+        "phone",
+        "regionName",
+        "city",
+        "address",
+        "paymentMethod",
+        "paymentLabel",
+        "paymentReference",
+        "subtotalGhs",
+        "deliveryFeeGhs",
+        "totalGhs",
+        "status",
+        "eta",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Admin payout withdrawal ledger entry restricted solely to verified store administrators.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "amountGhs": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["mtn_momo", "telecel_cash", "airteltigo_money", "bank_transfer"]
+        },
+        "methodLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "accountName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "accountNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "bankName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Processing", "Completed", "Cancelled"]
+        },
+        "requestedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reference",
+        "amountGhs",
+        "method",
+        "methodLabel",
+        "accountName",
+        "accountNumber",
+        "status",
+        "requestedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "defaultRegionId": { "type": "string", "maxLength": 40 },
+        "defaultCity": { "type": "string", "maxLength": 80 },
+        "defaultAddress": { "type": "string", "maxLength": 200 },
+        "defaultGpsCode": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "phone",
+        "defaultRegionId",
+        "defaultCity",
+        "defaultAddress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration managed by verified store admins.",
+      "type": "object",
+      "properties": {
+        "supportEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "storeAddress": { "type": "string", "maxLength": 160 },
+        "storeHours": { "type": "string", "maxLength": 100 },
+        "freeDeliveryThresholdGhs": { "type": "number" },
+        "hideAllStarterProducts": { "type": "boolean" },
+        "hiddenStarterIds": { "type": "array", "description": "Up to 60 hidden starter catalog product IDs." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "supportEmail",
+        "whatsappNumber",
+        "storeAddress",
+        "storeHours",
+        "freeDeliveryThresholdGhs",
+        "hideAllStarterProducts",
+        "hiddenStarterIds",
+        "updatedAt"
+      ]
+    },
+    "StaffAdmin": {
+      "title": "StaffAdmin",
+      "description": "Additional verified staff admin email record managed strictly by the primary store owner.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "label": { "type": "string", "maxLength": 80 },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "label", "addedBy", "createdAt"]
+    },
+    "KycVerification": {
+      "title": "KycVerification",
+      "description": "Owner-only National ID & live face recognition verification summary (no raw biometric photos or full ID numbers stored).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idType": {
+          "type": "string",
+          "enum": ["Ghana Card (NIA)", "Voter's ID", "Driver's License", "Passport"]
+        },
+        "verifiedFullName": { "type": "string", "maxLength": 100 },
+        "maskedIdNumber": { "type": "string", "maxLength": 32 },
+        "faceMatchScore": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "idType",
+        "verifiedFullName",
+        "maskedIdNumber",
+        "faceMatchScore",
+        "verified",
+        "verifiedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Registry of verified ShopNexa GH administrator accounts."
+    },
+    "/staff_admins/{emailKey}": {
+      "schema": { "$ref": "#/entities/StaffAdmin" },
+      "description": "Email-based staff admin allowlist managed exclusively by the primary owner."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store contact details, WhatsApp number, free-delivery threshold, and starter product visibility."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products managed exclusively by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders accessible only to the owning user or admins."
+    },
+    "/kyc_verifications/{userId}": {
+      "schema": { "$ref": "#/entities/KycVerification" },
+      "description": "Verified National ID & face match status restricted strictly to the owning buyer and store admins."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/Withdrawal" },
+      "description": "Private admin payout withdrawal requests and settlement history."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only customer account profiles storing saved phone and Ghana delivery address."
+    }
+  }
+}
